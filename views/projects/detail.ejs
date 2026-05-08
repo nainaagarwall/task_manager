@@ -1,0 +1,119 @@
+<%- include('../partials/header') %>
+
+<div class="mb-8">
+  <div class="flex items-start justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-3 h-3 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 shadow-sm shadow-brand-200"></div>
+      <div>
+        <h1 class="text-2xl font-display font-bold text-slate-900"><%= project.name %></h1>
+        <% if (project.description) { %>
+          <p class="text-slate-500 mt-1"><%= project.description %></p>
+        <% } %>
+      </div>
+    </div>
+    <% if (isAdmin) { %>
+      <a href="/projects/<%= project.slug %>/settings" class="inline-flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-xl text-sm font-medium text-slate-600 bg-white hover:bg-slate-50 hover:border-slate-300 transition-colors shadow-sm">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Settings
+      </a>
+    <% } %>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="flex items-center gap-3 mb-8">
+  <a href="/projects/<%= project.slug %>/tasks" class="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-500 to-brand-600 text-white rounded-xl text-sm font-semibold hover:from-brand-600 hover:to-brand-700 shadow-md shadow-brand-200/50 transition-all">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+    View Tasks
+  </a>
+  <a href="/projects/<%= project.slug %>/tasks/new" class="inline-flex items-center gap-2 px-4 py-2.5 border-2 border-brand-200 text-brand-600 rounded-xl text-sm font-semibold hover:bg-brand-50 hover:border-brand-300 transition-colors">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+    New Task
+  </a>
+</div>
+
+<!-- Stats Row -->
+<% var totalTasks = project.taskCounts.TODO + project.taskCounts.IN_PROGRESS + project.taskCounts.DONE; %>
+<% var completionPct = totalTasks > 0 ? Math.round((project.taskCounts.DONE / totalTasks) * 100) : 0; %>
+<% var overdueTasks = project.tasks ? project.tasks.filter(function(t) { return t.status !== 'DONE' && t.dueDate && new Date(t.dueDate) < new Date(); }).length : 0; %>
+
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
+  <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm">
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center">
+        <svg class="w-4 h-4 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+      </div>
+    </div>
+    <p class="text-2xl font-bold text-slate-900"><%= totalTasks %></p>
+    <p class="text-xs text-slate-500 font-medium">Total Tasks</p>
+  </div>
+  <a href="/projects/<%= project.slug %>/tasks?status=TODO" class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm hover:border-slate-300 transition-colors">
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center">
+        <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+    </div>
+    <p class="text-2xl font-bold text-slate-700"><%= project.taskCounts.TODO %></p>
+    <p class="text-xs text-slate-500 font-medium">To Do</p>
+  </a>
+  <a href="/projects/<%= project.slug %>/tasks?status=IN_PROGRESS" class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm hover:border-blue-200 transition-colors">
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
+        <svg class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9"/></svg>
+      </div>
+    </div>
+    <p class="text-2xl font-bold text-blue-600"><%= project.taskCounts.IN_PROGRESS %></p>
+    <p class="text-xs text-slate-500 font-medium">In Progress</p>
+  </a>
+  <a href="/projects/<%= project.slug %>/tasks?status=DONE" class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm hover:border-emerald-200 transition-colors">
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-8 h-8 bg-emerald-50 rounded-lg flex items-center justify-center">
+        <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+    </div>
+    <p class="text-2xl font-bold text-emerald-600"><%= project.taskCounts.DONE %></p>
+    <p class="text-xs text-slate-500 font-medium">Done</p>
+  </a>
+  <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm">
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-8 h-8 bg-red-50 rounded-lg flex items-center justify-center">
+        <svg class="w-4 h-4 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+      </div>
+    </div>
+    <p class="text-2xl font-bold text-red-600"><%= overdueTasks %></p>
+    <p class="text-xs text-slate-500 font-medium">Overdue</p>
+  </div>
+</div>
+
+<!-- Progress Bar -->
+<% if (totalTasks > 0) { %>
+<div class="bg-white rounded-xl border border-slate-200/80 p-5 mb-8 shadow-sm">
+  <div class="flex items-center justify-between mb-3">
+    <span class="text-sm font-semibold text-slate-700">Completion Progress</span>
+    <span class="text-sm font-bold text-brand-600"><%= completionPct %>%</span>
+  </div>
+  <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+    <div class="h-full bg-gradient-to-r from-brand-400 to-brand-600 rounded-full transition-all duration-500" style="width: <%= completionPct %>%"></div>
+  </div>
+</div>
+<% } %>
+
+<!-- Members -->
+<div class="bg-white rounded-xl border border-slate-200/80 p-6 shadow-sm">
+  <h2 class="text-base font-display font-bold text-slate-900 mb-4">Members (<%= project.members.length %>)</h2>
+  <div class="flex flex-wrap gap-3">
+    <% project.members.forEach(function(member) { %>
+      <div class="flex items-center gap-2.5 px-3 py-2 bg-slate-50 rounded-lg border border-slate-100">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-xs font-bold shadow-sm">
+          <%= member.user.name.charAt(0).toUpperCase() %>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-slate-900 leading-tight"><%= member.user.name %></p>
+          <p class="text-xs text-slate-500"><%= member.role === 'ADMIN' ? 'Admin' : 'Member' %></p>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

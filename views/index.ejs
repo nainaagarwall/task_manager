@@ -1,0 +1,70 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<div class="-mx-4 sm:-mx-6 lg:-mx-8 -mt-8 mb-12">
+  <div class="relative overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-purple-700 px-6 py-24 sm:py-32">
+    <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.15) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 0%, transparent 50%);"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-purple-400/10 rounded-full translate-y-1/2 -translate-x-1/3 blur-3xl"></div>
+
+    <div class="relative max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white/90 text-xs font-medium mb-6">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        Used by 100+ teams worldwide
+      </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white tracking-tight leading-tight mb-6">
+        Ship projects<br class="hidden sm:block"> faster, together.
+      </h1>
+      <p class="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto mb-10 leading-relaxed">
+        The task management platform built for modern teams. Organize projects, assign tasks, and track progress with clarity.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/signup" class="w-full sm:w-auto px-8 py-3.5 bg-white text-brand-700 font-bold rounded-xl hover:bg-brand-50 shadow-xl shadow-brand-900/20 hover:shadow-2xl transition-all text-base">
+          Get Started Free
+        </a>
+        <a href="/login" class="w-full sm:w-auto px-8 py-3.5 border-2 border-white/30 text-white font-semibold rounded-xl hover:bg-white/10 hover:border-white/50 transition-all text-base backdrop-blur-sm">
+          Sign In
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Grid -->
+<div class="max-w-5xl mx-auto mb-16">
+  <div class="text-center mb-12">
+    <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-3">Everything you need to stay on track</h2>
+    <p class="text-slate-500 text-lg">Simple, powerful tools for teams of any size.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Feature 1 -->
+    <div class="group relative bg-white rounded-2xl border border-slate-200/80 p-7 hover:border-brand-200 hover:shadow-lg hover:shadow-brand-100/30 transition-all duration-300">
+      <div class="w-12 h-12 bg-gradient-to-br from-brand-100 to-brand-200 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+        <svg class="w-6 h-6 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+      </div>
+      <h3 class="text-lg font-display font-bold text-slate-900 mb-2">Project Management</h3>
+      <p class="text-slate-500 text-sm leading-relaxed">Organize work into projects with clear ownership, deadlines, and progress tracking.</p>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="group relative bg-white rounded-2xl border border-slate-200/80 p-7 hover:border-emerald-200 hover:shadow-lg hover:shadow-emerald-100/30 transition-all duration-300">
+      <div class="w-12 h-12 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+        <svg class="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3 class="text-lg font-display font-bold text-slate-900 mb-2">Task Tracking</h3>
+      <p class="text-slate-500 text-sm leading-relaxed">Create, assign, and track tasks with priorities, due dates, and real-time status updates.</p>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="group relative bg-white rounded-2xl border border-slate-200/80 p-7 hover:border-amber-200 hover:shadow-lg hover:shadow-amber-100/30 transition-all duration-300">
+      <div class="w-12 h-12 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+        <svg class="w-6 h-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+      </div>
+      <h3 class="text-lg font-display font-bold text-slate-900 mb-2">Team Collaboration</h3>
+      <p class="text-slate-500 text-sm leading-relaxed">Invite team members, assign roles, and collaborate seamlessly across all your projects.</p>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,19 @@
+  </main>
+
+  <footer class="border-t border-slate-200/60 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-400 font-medium">
+      TaskManager &copy; <%= new Date().getFullYear() %> &middot; Built for teams that ship.
+    </div>
+  </footer>
+
+  <script>
+    function dismissToast(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.remove('toast-enter'); el.classList.add('toast-exit'); setTimeout(() => el.remove(), 300); }
+    }
+    document.querySelectorAll('[id^="toast-"]').forEach(function(el) {
+      setTimeout(function() { dismissToast(el.id); }, 4000);
+    });
+  </script>
+</body>
+</html>

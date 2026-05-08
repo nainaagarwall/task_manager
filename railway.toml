@@ -1,0 +1,9 @@
+[build]
+builder = "railpack"
+
+[deploy]
+startCommand = "npx prisma migrate deploy && node dist/server.js"
+healthcheckPath = "/health"
+healthcheckTimeout = 120
+numReplicas = 1
+sleepApplication = false
